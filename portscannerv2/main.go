@@ -59,8 +59,21 @@ func scanPort(wg *sync.WaitGroup, target string, port int, timeout time.Duration
 		}
 	}
 }
-
+func printLogo() {
+	fmt.Println(`
+██████╗  █████╗ ██████╗ ██╗  ██╗    ██╗  ██╗███╗   ██╗██╗ ██████╗ ██╗  ██╗████████╗
+██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝    ██║ ██╔╝████╗  ██║██║██╔════╝ ██║  ██║╚══██╔══╝
+██║  ██║███████║██████╔╝█████╔╝     █████╔╝ ██╔██╗ ██║██║██║  ███╗███████║   ██║   
+██║  ██║██╔══██║██╔══██╗██╔═██╗     ██╔═██╗ ██║╚██╗██║██║██║   ██║██╔══██║   ██║   
+██████╔╝██║  ██║██║  ██║██║  ██╗    ██║  ██╗██║ ╚████║██║╚██████╔╝██║  ██║   ██║   
+╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝    ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   
+                                                                                   `)
+	fmt.Println("Version: 1.0")
+	fmt.Println("Author:awes al hamdi")
+	fmt.Println("----------------------")
+}
 func main() {
+	printLogo()
 	host := flag.String("host", "127.0.0.1", "Target host")
 	start := flag.Int("start", 1, "Start port")
 	end := flag.Int("end", 1024, "End port")

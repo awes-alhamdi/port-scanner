@@ -1,5 +1,4 @@
 package main
-
 import (
 	"encoding/json"
 	"flag"
@@ -9,7 +8,6 @@ import (
 	"sync"
 	"time"
 )
-
 // Result holds scan output for a single port
 type Result struct {
 	Port     int    `json:"port"`

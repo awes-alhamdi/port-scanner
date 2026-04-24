@@ -8,7 +8,7 @@ would send a protocol-specific payload (e.g. a DNS query
 to port 53) to force a reply, but that is out of scope here.
 2. ICMP "port unreachable" (type 3, code 3) → "closed"
 The OS replied that nothing is listening on this port.
-3. Any UDP datagram back                    → "open"
+3. Any UDP datagram back → "open"
 The service responded, so the port is definitely open.
 Note: raw ICMP requires elevated privileges on most systems.
 If the process lacks those privileges, outcome 2 degrades to

@@ -3,24 +3,16 @@
 package main
 
 import (
-	"net"
-	"os"
+	"errors"
 	"syscall"
 )
 
+// wsaECONNRESET (10054) is the error Windows surfaces for an ICMP
+// port-unreachable reply on a connected UDP socket.
+const wsaECONNRESET syscall.Errno = 10054
+
+// isICMPUnreachable reports whether the OS surfaced an ICMP
+// "port unreachable" as an error on a connected UDP socket.
 func isICMPUnreachable(err error) bool {
-	netErr, ok := err.(*net.OpError)
-	if !ok {
-		return false
-	}
-	sysErr, ok := netErr.Err.(*os.SyscallError)
-	if !ok {
-		return false
-	}
-	errno, ok := sysErr.Err.(syscall.Errno)
-	if !ok {
-		return false
-	}
-	// 10054 = WSAECONNRESET, which Windows surfaces for ICMP port unreachable
-	return errno == 10054
+	return errors.Is(err, wsaECONNRESET)
 }

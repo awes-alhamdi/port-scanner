@@ -3,26 +3,13 @@
 package main
 
 import (
-	"net"
-	"os"
+	"errors"
 	"syscall"
 )
 
-// isICMPUnreachable returns true when the OS surfaced an ICMP
-// "port unreachable" error (type 3, code 3) on a UDP read.
-// This only works if the process has sufficient privileges.
+// isICMPUnreachable reports whether the OS surfaced an ICMP
+// "port unreachable" (type 3, code 3) as an error on a connected UDP socket.
+// On Unix-like systems this shows up as ECONNREFUSED.
 func isICMPUnreachable(err error) bool {
-	netErr, ok := err.(*net.OpError)
-	if !ok {
-		return false
-	}
-	sysErr, ok := netErr.Err.(*os.SyscallError)
-	if !ok {
-		return false
-	}
-	errno, ok := sysErr.Err.(syscall.Errno)
-	if !ok {
-		return false
-	}
-	return errno == syscall.ECONNREFUSED
+	return errors.Is(err, syscall.ECONNREFUSED)
 }
